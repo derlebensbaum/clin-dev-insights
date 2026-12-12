@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E6(R3)とGCP省令改正全体像 ― GCPは「原則」で考える時代へ | 臨床開発インサイト</title>
+<meta name="description" content="連載「E6(R3)と日本のGCP省令改正」第1回。ICH E6(R3)の採択から日本のGCP省令改正案（施行は2027年4月1日の予定、経過措置3年）まで、全体像と考え方の転換を整理します。">
+<style>
+:root{
+--ink:#1c2b3a; --sub:#5a6b7c; --line:#dde5ec; --line-strong:#c7d8dc;
+--brand:#0f5e6b; --brand-2:#57b6a7; --brand-soft:#e8f3f5; --accent:#e8a13a; --gold:#d99a2b;
+--bg:#ffffff; --page:#fbfcf9; --bg-soft:#f4f8f7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--page);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid rgba(15,94,107,.35);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(28,43,58,.06)}
+.site-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+.logo a{color:inherit}
+.logo a:hover{text-decoration:none}
+.logo span{color:var(--brand)}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.14em}
+nav.main{display:flex;gap:22px;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+nav.main a{color:var(--ink);position:relative;padding:6px 0;line-height:1.5}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:999px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform.18s ease}
+nav.main a:hover{text-decoration:none}
+nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+.page-hero{background:linear-gradient(135deg,var(--brand) 0%,#12809a 100%);color:#fff}
+.page-hero.wrap{padding:36px 20px 34px;max-width:820px}
+.page-hero.cat{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:2px 14px;font-size:12.5px;font-weight:700;letter-spacing:.08em;margin-bottom:14px}
+.page-hero h1{font-size:clamp(24px,4vw,32px);line-height:1.5;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.page-hero.meta{margin-top:14px;font-size:13px;opacity:.92;display:flex;gap:16px;flex-wrap:wrap}
+article.body{max-width:820px;margin:0 auto;padding:36px 20px 0}
+article.body p{margin-bottom:18px;text-wrap:pretty}
+article.body.lead{font-size:16.5px}
+article.body h2{font-size:21px;font-weight:800;line-height:1.45;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative}
+article.body h2::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+article.body h3{font-size:17px;font-weight:700;margin:24px 0 10px}
+article.body ul,article.body ol{margin:0 0 18px 1.4em}
+article.body li{margin-bottom:7px;text-wrap:pretty}
+.point-box{background:linear-gradient(180deg,var(--bg),var(--bg-soft));border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:24px 0;box-shadow:0 10px 30px rgba(28,43,58,.04)}
+.point-box .box-title{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:8px}
+.point-box p:last-child{margin-bottom:0}
+  .fig-title{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.08em;margin:26px 0 10px}
+  .timeline{margin:0 0 10px;padding-left:22px;border-left:2px solid var(--line-strong);display:grid;gap:15px}
+  .timeline .tl-item{position:relative}
+  .timeline .tl-item::before{content:"";position:absolute;left:-29.5px;top:6px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:3px solid var(--brand)}
+  .timeline .tl-item.future::before{border-color:var(--gold)}
+  .timeline .tl-date{font-weight:800;color:var(--brand);font-size:14px;line-height:1.5}
+  .timeline .tl-item.future .tl-date{color:#9a6a14}
+  .timeline .tl-item p{margin:0;font-size:14.5px}
+  .structure{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:6px 0 22px}
+  .struct-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+  .struct-box .sb-title{font-weight:800;font-size:14.5px;margin-bottom:8px}
+  .struct-box .sb-title span{color:var(--brand)}
+  .struct-box ul{margin:0 0 0 1.3em;font-size:14px}
+  .struct-box li{margin-bottom:5px}
+  .struct-arrow{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--brand);font-weight:800}
+  @media (max-width:640px){ .structure{grid-template-columns:1fr} .struct-arrow{transform:rotate(90deg)} }
+.series-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:34px 0 0}
+.series-box.box-title{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:10px}
+.series-box ol{margin:0 0 6px 1.4em}
+.series-box li{margin-bottom:6px}
+.series-box.current{font-weight:700}
+.series-box.soon{color:var(--sub)}
+.sources{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:20px 0 0}
+.sources h2{border:none;margin-top:0;padding-bottom:0;font-size:18px}
+.sources h2::after{display:none}
+.sources ul{margin-bottom:0}
+.related-terms{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.related-terms.lbl{font-weight:700;color:var(--sub)}
+.related-terms a{background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:2px 12px;font-weight:700}
+.back{max-width:820px;margin:0 auto;padding:30px 20px 6px;font-size:14.5px;font-weight:600}
+footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);font-size:13px}
+@media (max-width:640px){.logo{font-size:22px}.site-inner{padding:12px 0} nav.main{gap:16px}}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site">
+<div class="wrap site-inner">
+<div class="logo"><a href="../index.html">臨床開発<span>インサイト</span></a>
+<small>CLINICAL DEVELOPMENT INSIGHTS FOR JAPAN</small>
+</div>
+<nav class="main">
+<a href="../index.html#latest">最新の解説</a>
+<a href="../index.html#overseas">海外の動向</a>
+<a href="../articles.html">記事一覧</a>
+<a href="../index.html#training">トレーニング動画</a>
+<a href="../index.html#about">このサイトについて</a>
+<a href="../glossary.html">用語集</a>
+</nav>
+</div>
+</header>
+
+<div class="page-hero">
+<div class="wrap">
+<span class="cat">解説 ｜ 連載「E6(R3)と日本のGCP省令改正」第1回</span>
+<h1>全体像 ― GCPは「原則」で考える時代へ</h1>
+<div class="meta"><span>2026年12月12日</span><span>約6分で読める</span><span>対象：初級〜実務者</span></div>
+</div>
+</div>
+
+<article class="body">
+<p class="lead">日本の治験の土台であるGCP省令が、大きく変わろうとしています。国際ガイドラインICH E6(R3)の採択を受けて、厚生労働省はGCP省令の改正案を公表し、意見公募（パブリックコメント）は2026年8月30日に終了しました。省令案の概要では、公布は2026年9月下旬、施行は2027年4月1日の予定とされ、施行から3年の経過措置も用意されています。なお、2026年12月現在、公布は確認できておらず、当初の予定からは遅れている模様です。この連載では全4回で、改正の全体像から実務への影響までを順に整理します。第1回は「なぜ今GCPが変わるのか」という全体像です。</p>
+
+<h2>1. 何が起きているのか</h2>
+<p>出発点は国際ガイドラインの刷新です。ICHは2025年1月6日、E6(R3)の「原則（Principles）」と「Annex 1」をStep 4として採択しました。分散型の要素やプラグマティックな要素、リアルワールドデータの利用を扱う「Annex 2」も、2026年6月3日に採択されています。EUでは原則とAnnex 1が2025年7月23日から適用されており、米国でも2025年9月に最終ガイダンスとして発出されました。つまり国際共同治験の現場では、すでにR3を前提とした運用が回り始めています。</p>
+<p>日本では、この国際的な刷新を国内法令に取り込む作業が進んでいます。GCP省令の改正案は2026年7月31日に公示され、意見公募を経て、施行は2027年4月1日の予定です。改正の背景には、創薬力の向上を目指す政府の議論や、規制改革実施計画（2026年7月21日閣議決定）で一括審査の普及促進が求められたこともあります。「国際基準への追随」と「日本の治験の効率化」が重なった改正だと言えます。</p>
+
+  <p class="fig-title">図：E6(R3)とGCP省令改正のスケジュール</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-date">2025年1月6日</div><p>ICHがE6(R3)の原則とAnnex 1を採択（Step 4）</p></div>
+    <div class="tl-item"><div class="tl-date">2025年7月23日</div><p>EUで原則とAnnex 1の適用開始</p></div>
+    <div class="tl-item"><div class="tl-date">2025年9月</div><p>米国で最終ガイダンスとして発出</p></div>
+    <div class="tl-item"><div class="tl-date">2026年6月3日</div><p>ICHがAnnex 2を採択（Step 4）</p></div>
+    <div class="tl-item"><div class="tl-date">2026年7月31日</div><p>日本：GCP省令の改正案を公示</p></div>
+    <div class="tl-item"><div class="tl-date">2026年8月30日</div><p>意見公募（パブリックコメント）終了</p></div>
+    <div class="tl-item future"><div class="tl-date">公布</div><p>当初は2026年9月下旬の予定。2026年12月現在、公布は確認できていない</p></div>
+    <div class="tl-item future"><div class="tl-date">2027年4月1日</div><p>施行（予定）</p></div>
+    <div class="tl-item future"><div class="tl-date">施行から3年</div><p>経過措置の区切り（この日までに開始した治験は、従前の例によることも可）</p></div>
+  </div>
+
+<h2>2. R2からR3へ ― 考え方の転換</h2>
+<h3>構成が変わる：13原則から、11原則＋Annexへ</h3>
+<p>E6(R2)は13の原則を持つ単一の文書でした。E6(R3)は、すべての治験に共通する11の原則を核に、介入試験の実務を定めるAnnex 1と、新しい試験デザインに対応するAnnex 2を組み合わせる構成に変わりました。原則は「何を守るべきか」を示し、Annexが「どう適用するか」を補う、という役割分担です。</p>
+
+  <p class="fig-title">図：E6(R2)からE6(R3)への構成の変化</p>
+  <div class="structure">
+    <div class="struct-box">
+      <p class="sb-title">E6(R2) <span>（従来）</span></p>
+      <ul>
+        <li>単一の文書</li>
+        <li>13の原則</li>
+        <li>IRB、治験責任医師、治験依頼者などの章立て</li>
+      </ul>
+    </div>
+    <div class="struct-arrow" aria-hidden="true">→</div>
+    <div class="struct-box">
+      <p class="sb-title">E6(R3) <span>（刷新後）</span></p>
+      <ul>
+        <li>11の原則（すべての治験に共通する核）</li>
+        <li>Annex 1：介入試験の実務（IRB・治験責任医師・治験依頼者・データガバナンス）</li>
+        <li>Annex 2：分散型・プラグマティックな要素、リアルワールドデータ</li>
+      </ul>
+    </div>
+  </div>
+<h3>品質は「後から点検」ではなく「設計で作り込む」</h3>
+<p>R3の中心的な考え方の一つが、品質を治験の科学的・運営的な設計の段階から作り込むこと（クオリティ・バイ・デザイン）です。あわせて、すべての手順を一律に重くするのではなく、参加者の安全と結果の信頼性にとって重要な要素に資源を集中させる、リスクに応じた比例的なアプローチ（フィット・フォー・パーパス）が明確に打ち出されました。網羅的な確認から、重要なものへの集中へ――これはモニタリングや品質マネジメントの実務に直結する転換です。</p>
+<h3>データガバナンスが独立した柱に</h3>
+<p>Annex 1には「データガバナンス」の章が置かれ、データの取得から、メタデータと監査証跡、レビューと訂正、移転、解析前の固定、保存と廃棄まで、データのライフサイクル全体が扱われます。コンピュータ化システムは「目的に適合していること」が求められ、治験の電子化・デジタル化を前提とした基準へと更新されました。分散型臨床試験（DCT）のような新しい実施形態を扱うAnnex 2も、この土台の上に成り立っています。</p>
+
+<h2>3. 日本の省令改正の骨格</h2>
+<p>公表された改正案の概要から、柱は大きく4つ読み取れます。</p>
+<ul>
+<li><strong>基本原則の新設</strong> ― E6(R3)のPRINCIPLESに対応する「治験における基本原則」が、省令の中に位置づけられます</li>
+<li><strong>データガバナンスの規定</strong> ― 治験依頼者等と治験責任医師は、治験の目的に応じて「結果の信頼性を確保できる十分な質と量の情報」が得られるようにすることが求められます</li>
+<li><strong>一括審査（Single IRB）の原則化</strong> ― 多施設共同治験では、治験依頼者等が一つの治験審査委員会へ直接、一括した審査を依頼することが原則になります</li>
+<li><strong>電子化の拡大</strong> ― 電磁的記録で作成・交付できる文書の対象が広がります</li>
+</ul>
+<p>このうち基本原則とデータガバナンスは第2回で、一括審査は第3回で、移行への備えは第4回で、それぞれ詳しく取り上げます。</p>
+
+<div class="point-box">
+<p class="box-title">実務ポイント</p>
+<p>経過措置は「施行の日（2027年4月1日の予定）から3年を経過する日までに開始した治験については、従前の例によることができる」という設計です。ただし、国際共同治験では相手地域で既にR3運用が始まっているため、国内の経過措置を「準備を先延ばしできる期間」と読むのは危険です。むしろ、この3年は「日本の手順をR3の考え方へ寄せていく移行期間」と捉えるのが実態に合っています。</p>
+</div>
+
+<h2>4. 第1回のまとめ</h2>
+<p>E6(R3)への刷新とGCP省令の改正は、条文の細かな書き換えではなく、「原則に照らして判断し、重要なことに資源を集中し、データの信頼性をライフサイクル全体で担保する」という考え方への転換です。施行予定まで残りは1年余り。次回は、省令に入る基本原則の中身と、データガバナンスが実務に何を求めるのかを見ていきます。</p>
+
+<div class="series-box">
+    <p class="box-title">連載「E6(R3)と日本のGCP省令改正」</p>
+    <ol>
+      <li class="current">第1回：全体像 ― GCPは「原則」で考える時代へ（本記事）</li>
+      <li><a href="e6r3-gcp-part2.html">第2回：基本原則とデータガバナンス</a></li>
+      <li><a href="e6r3-gcp-part3.html">第3回：Single IRB（一括審査）の原則化</a></li>
+      <li><a href="e6r3-gcp-part4.html">第4回：移行への備え ― チェックリスト</a></li>
+    </ol>
+  </div>
+
+<div class="sources">
+<h2>一次情報・参考リンク</h2>
+<ul>
+<li><a href="https://ich.org/guidelines/e6/" target="_blank" rel="noopener">ICH：E6 Good Clinical Practice ページ（E6(R3)の採択状況）</a></li>
+<li><a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000318826" target="_blank" rel="noopener">e-Gov パブリック・コメント：医薬品の臨床試験の実施の基準に関する省令等の一部を改正する省令（案）（概要）（PDF）</a></li>
+<li><a href="https://www.pmda.go.jp/files/000282975.pdf" target="_blank" rel="noopener">PMDA：Single IRB導入（運用イメージ）について（PDF、2026年9月30日）</a></li>
+</ul>
+</div>
+
+<div class="related-terms">
+<span class="lbl">関連用語：</span>
+<a href="../glossary.html">GCP</a>
+<a href="../glossary.html">IRB</a>
+<a href="../glossary.html">ICF</a>
+<a href="../glossary.html">中央モニタリング</a>
+</div>
+</article>
+
+<p class="back"><a href="../articles.html">← 解説一覧へ戻る</a>　<a href="../index.html">トップページへ戻る</a></p>
+
+<footer class="site">
+<div class="wrap">
+本サイトの情報は一般的な情報提供を目的としたものであり、個別の判断にあたっては必ず一次情報をご確認ください。省令改正の内容は、公布される省令の情報をもってご対応ください。
+</div>
+</footer>
+
+</body>
+</html>

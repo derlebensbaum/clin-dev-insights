@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>用語集 | 臨床開発インサイト</title>
+<meta name="description" content="臨床開発に携わる方のための用語集。「今日のキーワード」で紹介した用語を50音順にまとめています。略語の正式名称や英語表記、読み方、用語解説を掲載。">
+<style>
+  :root{
+    --ink:#1c2b3a; --sub:#5a6b7c; --line:#dde5ec; --line-strong:#c7d8dc;
+    --brand:#0f5e6b; --brand-2:#57b6a7; --brand-soft:#e8f3f5; --accent:#e8a13a; --gold:#d99a2b;
+    --bg:#ffffff; --page:#fbfcf9; --bg-soft:#f4f8f7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--page);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:3px solid rgba(15,94,107,.35);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(28,43,58,.06)}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+  .logo{font-size:26px;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+  .logo span{color:var(--brand)}
+  .logo small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.14em}
+  nav.main{display:flex;gap:22px;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+  nav.main a{color:var(--ink);position:relative;padding:6px 0;line-height:1.5}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:999px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+  nav.main a:hover{text-decoration:none}
+  nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+  .page-hero{background:linear-gradient(135deg,var(--brand) 0%,#12809a 100%);color:#fff}
+  .page-hero .wrap{padding:36px 20px 32px}
+  .page-hero .en{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+  .page-hero h1{font-size:clamp(25px,4vw,32px);line-height:1.4;font-weight:800;letter-spacing:-.01em;margin:4px 0 8px}
+  .page-hero p{font-size:15px;opacity:.94;max-width:720px;text-wrap:pretty}
+  .toolbar{position:sticky;top:var(--hh,96px);z-index:60;background:var(--page);padding:14px 0 10px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .toolbar label{font-size:13px;font-weight:700;color:var(--sub)}
+  .toolbar input{flex:1;min-width:220px;font-size:16px;font-family:inherit;padding:10px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg);color:var(--ink)}
+  .toolbar input:focus{outline:3px solid rgba(15,94,107,.25);outline-offset:1px;border-color:var(--brand)}
+  .count{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .group{padding:30px 0 2px}
+  .group-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+  .group-head .row-badge{font-size:14px;font-weight:800;color:var(--brand);background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:2px 14px}
+  .group-head .line{flex:1;height:1px;background:var(--line)}
+  .terms{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}
+  .term{border:1px solid var(--line);border-radius:16px;padding:22px 20px 18px;background:var(--bg);position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(28,43,58,.05)}
+  .term::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+  .term h3{font-size:19px;line-height:1.45;font-weight:800}
+  .term h3 .reading{font-size:13px;font-weight:700;color:var(--sub);margin-left:6px}
+  .term .full{display:block;font-size:11.5px;font-weight:600;letter-spacing:.06em;color:#8aa0ad;margin:2px 0 8px}
+  .term p{font-size:13.5px;line-height:1.75;color:var(--sub);text-wrap:pretty}
+  .related{margin-top:12px;border-top:1px solid #eef3f4;padding-top:10px;display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+  .related .rel-label{font-size:11px;font-weight:700;color:#8aa0ad;letter-spacing:.08em}
+  .rel-chip{font:inherit;font-size:12px;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:2px 10px;cursor:pointer;line-height:1.7}
+  .rel-chip .rel-kind{color:var(--sub);font-weight:600;margin-right:5px;font-size:11px}
+  .rel-chip:hover{background:#dcefe9}
+  .term.flash{animation:termFlash 1.6s ease}
+  @keyframes termFlash{0%{box-shadow:0 0 0 3px rgba(232,161,58,.8)}100%{box-shadow:0 10px 30px rgba(28,43,58,.05)}}
+  .empty{padding:36px 0;font-size:14.5px;color:var(--sub)}
+  .back{padding:34px 0 6px;font-size:14.5px;font-weight:600}
+  footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);font-size:13px}
+  @media (max-width:640px){ .logo{font-size:22px} .site-inner{padding:12px 0} nav.main{gap:16px}
+    .toolbar{gap:8px;padding:10px 0 8px}
+    .toolbar label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .toolbar input{min-width:0}
+    .toolbar .count{white-space:nowrap;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} .term.flash{animation:none;outline:3px solid rgba(232,161,58,.8)} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <div class="logo">臨床開発<span>インサイト</span>
+      <small>CLINICAL DEVELOPMENT INSIGHTS FOR JAPAN</small>
+    </div>
+    <nav class="main">
+      <a href="index.html#latest">最新の解説</a>
+      <a href="index.html#overseas">海外の動向</a>
+      <a href="articles.html">記事一覧</a>
+      <a href="index.html#training">トレーニング動画</a>
+      <a href="index.html#about">このサイトについて</a>
+      <a href="glossary.html">用語集</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="en">Glossary</span>
+    <h1>用語集</h1>
+    <p>医薬品開発の用語集です。略語の正式名称や、日本語の用語の英語表記とあわせて確認できます。</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="toolbar">
+    <label for="glossarySearch">用語を検索</label>
+    <input id="glossarySearch" type="search" placeholder="例：eCOA、イーコア、同意、electronic…">
+    <span class="count" id="termCount"></span>
+  </div>
+  <div id="glossaryList"></div>
+  <p class="empty" id="noResults" hidden>該当する用語がありません。別の言葉で検索してみてください。</p>
+  <p class="back"><a href="index.html">← トップページへ戻る</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+        本サイトの情報は一般的な情報提供を目的としたものであり、個別の判断にあたっては必ず一次情報をご確認ください。
+  </div>
+</footer>
+
+<script src="glossary.js"></script>
+<script>
+  // ヘッダーの高さを測って、検索窓（ツールバー）の吸着位置を合わせる
+  var headerEl = document.querySelector('header.site');
+  function setHeaderHeight(){ document.documentElement.style.setProperty('--hh', headerEl.offsetHeight + 'px'); }
+  setHeaderHeight();
+  window.addEventListener('resize', setHeaderHeight);
+(function(){
+  // 「今日のキーワード」で紹介した用語をここへ蓄積する。
+  // 追加するときは term / reading（カタカナ）/ full（英語の正式名称）/ desc を1件足すだけ。
+  // related には {t:'相手の用語', rel:'関係の種類'} を並べると、カード下に関連チップが出る。
+  // 並び順は reading の50音順に自動で整列される。
+  var TERMS = GLOSSARY_TERMS;
+
+  var ROWS = [
+    { name:'あ行', chars:'アイウエオ' },
+    { name:'か行', chars:'カキクケコガギグゲゴ' },
+    { name:'さ行', chars:'サシスセソザジズゼゾ' },
+    { name:'た行', chars:'タチツテトダヂヅデド' },
+    { name:'な行', chars:'ナニヌネノ' },
+    { name:'は行', chars:'ハヒフヘホバビブベボパピプペポ' },
+    { name:'ま行', chars:'マミムメモ' },
+    { name:'や行', chars:'ヤユヨ' },
+    { name:'ら行', chars:'ラリルレロ' },
+    { name:'わ行', chars:'ワヲン' }
+  ];
+  function rowOf(reading){
+    var c = reading.charAt(0);
+    for(var i = 0; i < ROWS.length; i++){
+      if(ROWS[i].chars.indexOf(c) >= 0) return ROWS[i].name;
+    }
+    return 'その他';
+  }
+  function esc(str){
+    return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  }
+
+  var listEl = document.getElementById('glossaryList');
+  var countEl = document.getElementById('termCount');
+  var noEl = document.getElementById('noResults');
+  var searchEl = document.getElementById('glossarySearch');
+
+  function render(query){
+    var q = (query || '').trim().toLowerCase();
+    var items = TERMS.filter(function(t){
+      if(!q) return true;
+      return (t.term + ' ' + t.reading + ' ' + t.full + ' ' + t.desc).toLowerCase().indexOf(q) >= 0;
+    });
+    items.sort(function(a, b){ return a.reading.localeCompare(b.reading, 'ja'); });
+
+    var html = '';
+    var currentRow = null;
+    items.forEach(function(t){
+      var row = rowOf(t.reading);
+      if(row !== currentRow){
+        if(currentRow !== null) html += '</div></section>';
+        currentRow = row;
+        html += '<section class="group"><div class="group-head"><span class="row-badge">' + row + '</span><span class="line"></span></div><div class="terms">';
+      }
+      var rel = '';
+      if(t.related && t.related.length){
+        rel = '<div class="related"><span class="rel-label">関連用語</span>' + t.related.map(function(r){
+          return '<button type="button" class="rel-chip" data-target="term-' + esc(r.t) + '"><span class="rel-kind">' + esc(r.rel) + '</span>' + esc(r.t) + '</button>';
+        }).join('') + '</div>';
+      }
+      html += '<article class="term" id="term-' + esc(t.term) + '"><h3>' + esc(t.term) + '<span class="reading">（' + esc(t.reading) + '）</span></h3>'
+            + '<span class="full">' + esc(t.full) + '</span><p>' + esc(t.desc) + '</p>' + rel + '</article>';
+    });
+    if(currentRow !== null) html += '</div></section>';
+    listEl.innerHTML = html;
+    countEl.textContent = '全' + items.length + '語';
+    noEl.hidden = items.length > 0;
+  }
+
+  listEl.addEventListener('click', function(ev){
+    var btn = ev.target.closest ? ev.target.closest('.rel-chip') : null;
+    if(!btn) return;
+    var id = btn.getAttribute('data-target');
+    var target = document.getElementById(id);
+    if(!target){
+      searchEl.value = '';
+      render('');
+      target = document.getElementById(id);
+    }
+    if(!target) return;
+    target.scrollIntoView({ behavior:'smooth', block:'center' });
+    target.classList.remove('flash');
+    void target.offsetWidth;
+    target.classList.add('flash');
+    setTimeout(function(){ target.classList.remove('flash'); }, 1700);
+  });
+
+  searchEl.addEventListener('input', function(){ render(searchEl.value); });
+  render('');
+})();
+</script>
+</body>
+</html>

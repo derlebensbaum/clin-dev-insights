@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E6(R3)とGCP省令改正基本原則とデータガバナンス | 臨床開発インサイト</title>
+<meta name="description" content="連載「E6(R3)と日本のGCP省令改正」第2回。省令に新設される治験の基本原則（11項目）と、E6(R3)で独立した柱となったデータガバナンスを解説します。">
+<style>
+:root{
+--ink:#1c2b3a; --sub:#5a6b7c; --line:#dde5ec; --line-strong:#c7d8dc;
+--brand:#0f5e6b; --brand-2:#57b6a7; --brand-soft:#e8f3f5; --accent:#e8a13a; --gold:#d99a2b;
+--bg:#ffffff; --page:#fbfcf9; --bg-soft:#f4f8f7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--page);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid rgba(15,94,107,.35);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(28,43,58,.06)}
+.site-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+.logo a{color:inherit}
+.logo a:hover{text-decoration:none}
+.logo span{color:var(--brand)}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.14em}
+nav.main{display:flex;gap:22px;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+nav.main a{color:var(--ink);position:relative;padding:6px 0;line-height:1.5}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:999px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform.18s ease}
+nav.main a:hover{text-decoration:none}
+nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+.page-hero{background:linear-gradient(135deg,var(--brand) 0%,#12809a 100%);color:#fff}
+.page-hero.wrap{padding:36px 20px 34px;max-width:820px}
+.page-hero.cat{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:2px 14px;font-size:12.5px;font-weight:700;letter-spacing:.08em;margin-bottom:14px}
+.page-hero h1{font-size:clamp(24px,4vw,32px);line-height:1.5;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.page-hero.meta{margin-top:14px;font-size:13px;opacity:.92;display:flex;gap:16px;flex-wrap:wrap}
+article.body{max-width:820px;margin:0 auto;padding:36px 20px 0}
+article.body p{margin-bottom:18px;text-wrap:pretty}
+article.body.lead{font-size:16.5px}
+article.body h2{font-size:21px;font-weight:800;line-height:1.45;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative}
+article.body h2::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+article.body h3{font-size:17px;font-weight:700;margin:24px 0 10px}
+article.body ul,article.body ol{margin:0 0 18px 1.4em}
+article.body li{margin-bottom:7px;text-wrap:pretty}
+.point-box{background:linear-gradient(180deg,var(--bg),var(--bg-soft));border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:24px 0;box-shadow:0 10px 30px rgba(28,43,58,.04)}
+.point-box.box-title{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:8px}
+.point-box p:last-child{margin-bottom:0}
+.fig-title{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.08em;margin:26px 0 10px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0 22px}
+.flow.step{background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:3px 14px;font-size:13.5px;font-weight:700;color:var(--brand);white-space:nowrap}
+.flow.arr{color:var(--sub);font-size:13px}
+.series-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:34px 0 0}
+.series-box.box-title{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:10px}
+.series-box ol{margin:0 0 6px 1.4em}
+.series-box li{margin-bottom:6px}
+.series-box.current{font-weight:700}
+.sources{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:20px 0 0}
+.sources h2{border:none;margin-top:0;padding-bottom:0;font-size:18px}
+.sources h2::after{display:none}
+.sources ul{margin-bottom:0}
+.related-terms{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.related-terms.lbl{font-weight:700;color:var(--sub)}
+.related-terms a{background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:2px 12px;font-weight:700}
+.back{max-width:820px;margin:0 auto;padding:30px 20px 6px;font-size:14.5px;font-weight:600}
+footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);font-size:13px}
+@media (max-width:640px){.logo{font-size:22px}.site-inner{padding:12px 0} nav.main{gap:16px}}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site">
+<div class="wrap site-inner">
+<div class="logo"><a href="../index.html">臨床開発<span>インサイト</span></a>
+<small>CLINICAL DEVELOPMENT INSIGHTS FOR JAPAN</small>
+</div>
+<nav class="main">
+<a href="../index.html#latest">最新の解説</a>
+<a href="../index.html#overseas">海外の動向</a>
+<a href="../articles.html">記事一覧</a>
+<a href="../index.html#training">トレーニング動画</a>
+<a href="../index.html#about">このサイトについて</a>
+<a href="../glossary.html">用語集</a>
+</nav>
+</div>
+</header>
+
+<div class="page-hero">
+<div class="wrap">
+<span class="cat">解説 ｜ 連載「E6(R3)と日本のGCP省令改正」第2回</span>
+<h1>基本原則とデータガバナンス</h1>
+<div class="meta"><span>2026年12月12日</span><span>約5分で読める</span><span>対象：実務者向け</span></div>
+</div>
+</div>
+
+<article class="body">
+<p class="lead">第2回は、改正の中身の核に当たる2つの柱を取り上げます。一つは、省令の中に新しく位置づけられる「治験の基本原則」。もう一つは、E6(R3)で独立した柱となった「データガバナンス」です。どちらも、個々の手順の前提となる考え方を定めるもので、今回の改正で最も本質的な部分だと言えます。なお、本記事は公表された省令案の概要に基づくもので、最終的な条文は公布される省令でご確認ください。</p>
+
+<h2>1. 基本原則が省令に入る</h2>
+<p>E6(R3)の原則は11項目です。省令案の概要でも、これに対応する「治験における基本原則」として、次のような事項が並べられています。</p>
+<ul>
+<li>倫理的な原則に基づいて治験を行うこと</li>
+<li>インフォームド・コンセントを得ること</li>
+<li>治験審査委員会による審査を受けること</li>
+<li>治験の目的に照らした科学的合理性を確保すること</li>
+<li>適格な者が治験を計画し、実施すること</li>
+<li>治験の計画及び実施に治験の質が考慮されること</li>
+<li>治験参加者のリスク、収集されるデータの重要性、治験参加者と治験責任医師の負担を考慮すること</li>
+<li>科学的に妥当かつ実施可能な内容が、治験実施計画書に明確かつ簡潔に記載されること</li>
+<li>信頼できる結果が得られること</li>
+<li>治験に従事する者の役割と責任を明確にし、適切に文書に記録すること</li>
+<li>治験使用薬の適切な製造管理及び品質管理が行われること</li>
+</ul>
+<p>原則が省令の前面に置かれる意味は小さくありません。細則はあらゆる場面を書き切れませんが、原則があれば「条文に直接の定めがない場面でも、原則に照らして判断する」という土台ができます。監査や適合性調査の場面でも、「手順に従ったか」だけでなく「原則に照らして妥当だったか」が問われる方向へ、評価の軸が広がっていくと考えられます。</p>
+
+<h2>2. 「被験者」から「治験参加者」へ</h2>
+<p>改正案では、「被験者」という呼称が「治験参加者」に改められます。言葉の問題に見えますが、背景にあるのは、参加者を「試験の対象」ではなく「主体」として捉えるE6(R3)の姿勢です。基本原則の中に「治験参加者のリスク」だけでなく「治験参加者と治験責任医師の負担への配慮」が明示されたことも、その表れです。来院回数や検査の負担をどう設計するかは、もはや運営上の工夫ではなく、原則レベルの要求として位置づけられた、と読むことができます。</p>
+
+<h2>3. データガバナンスとは何か</h2>
+<p>データガバナンスとは、データの取得から廃棄までのライフサイクル全体を通じて、その信頼性を担保するための考え方と仕組みを指します。E6(R3)のAnnex 1では独立した章（第4章）が割かれ、治験依頼者と治験責任医師の双方に関わる責務として整理されました。</p>
+<p class="fig-title">図：データのライフサイクル</p>
+<div class="flow">
+<span class="step">取得</span><span class="arr">→</span>
+<span class="step">記録（原記録・監査証跡）</span><span class="arr">→</span>
+<span class="step">レビュー</span><span class="arr">→</span>
+<span class="step">訂正</span><span class="arr">→</span>
+<span class="step">移転・共有</span><span class="arr">→</span>
+<span class="step">解析前の固定</span><span class="arr">→</span>
+<span class="step">保存</span><span class="arr">→</span>
+<span class="step">廃棄</span>
+</div>
+<p>省令案では、データガバナンスに該当する規定として、治験依頼者等と治験責任医師は「治験の結果の信頼性を確保し、適切に結果を解釈するために、治験の目的に応じて、治験の結果の信頼性を確保できる十分な質と量の情報が得られるようにしなければならない」とされています。ポイントは「十分な質と量」という言い方です。データを際限なく集めることではなく、目的に照らして必要な質と量を確保すること――第1回で触れた比例アプローチが、データの世界にも及んでいることが分かります。</p>
+<p>具体的な論点としては、たとえば次のようなものが挙げられます。</p>
+<ul>
+<li><strong>監査証跡のレビュー</strong> ― 誰がいつデータを変更したかの履歴を、事後の指摘ではなく、計画的・リスクベースに確認する活動として位置づけること</li>
+<li><strong>コンピュータ化システムの適合性</strong> ― 使うシステムが目的に適合していること（バリデーションを含む）を、説明できる状態にしておくこと</li>
+<li><strong>メタデータの保持</strong> ― データそのものだけでなく、データの意味や履歴を表す情報もあわせて残すこと</li>
+<li><strong>訂正の追跡可能性</strong> ― 訂正前の値と訂正理由がたどれること</li>
+</ul>
+
+<div class="point-box">
+<p class="box-title">実務ポイント</p>
+<p>データガバナンスの責務は、治験依頼者だけのものではありません。省令案では治験責任医師も名宛人に含まれます。施設側で生成される原記録の管理、システムの利用手順、訂正の運用といった施設側の実務も、ガバナンスの範囲内です。依頼者と施設のどちらか一方ではなく、データが生まれてから届くまでの全体像を、双方で描けるかどうかが問われます。</p>
+</div>
+
+<h2>4. 第2回のまとめ</h2>
+<p>基本原則は「判断の物差し」、データガバナンスは「データの信頼性の設計図」です。どちらも手順書の細部に入る前の土台であり、この土台の上に第3回で扱う一括審査のような具体的な仕組みが乗ってきます。次回は、多施設共同治験の審査の形を大きく変えるSingle IRB（一括審査）の原則化を取り上げます。</p>
+
+<div class="series-box">
+    <p class="box-title">連載「E6(R3)と日本のGCP省令改正」</p>
+    <ol>
+      <li><a href="e6r3-gcp-part1.html">第1回：全体像 ― GCPは「原則」で考える時代へ</a></li>
+      <li class="current">第2回：基本原則とデータガバナンス（本記事）</li>
+      <li><a href="e6r3-gcp-part3.html">第3回：Single IRB（一括審査）の原則化</a></li>
+      <li><a href="e6r3-gcp-part4.html">第4回：移行への備え ― チェックリスト</a></li>
+    </ol>
+  </div>
+
+<div class="sources">
+<h2>一次情報・参考リンク</h2>
+<ul>
+<li><a href="https://ich.org/guidelines/e6/" target="_blank" rel="noopener">ICH：E6 Good Clinical Practice ページ（E6(R3)の採択状況）</a></li>
+<li><a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000318826" target="_blank" rel="noopener">e-Gov パブリック・コメント：医薬品の臨床試験の実施の基準に関する省令等の一部を改正する省令（案）（概要）（PDF）</a></li>
+</ul>
+</div>
+
+<div class="related-terms">
+<span class="lbl">関連用語：</span>
+<a href="../glossary.html">GCP</a>
+<a href="../glossary.html">中央モニタリング</a>
+<a href="../glossary.html">EDC</a>
+<a href="../glossary.html">eCOA</a>
+</div>
+</article>
+
+<p class="back"><a href="../articles.html">← 解説一覧へ戻る</a>　<a href="../index.html">トップページへ戻る</a></p>
+
+<footer class="site">
+<div class="wrap">
+本サイトの情報は一般的な情報提供を目的としたものであり、個別の判断にあたっては必ず一次情報をご確認ください。省令改正の内容は、公布される省令の情報をもってご対応ください。
+</div>
+</footer>
+
+</body>
+</html>

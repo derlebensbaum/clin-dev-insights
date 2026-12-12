@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FDA初のAIガイダンスを読み解く ― 治験で問われる「使用文脈」と「信頼性」 | 臨床開発インサイト</title>
+<meta name="description" content="2025年1月に公表されたFDA初のAIガイダンス（ドラフト）は、治験を含む医薬品ライフサイクル全体が対象。AIの使用文脈（COU）とモデルリスクに応じた7ステップの信頼性評価、FDA・EMA共同の10原則、日本の実務への示唆を解説します。">
+<style>
+  :root{
+    --ink:#1c2b3a; --sub:#5a6b7c; --line:#dde5ec; --line-strong:#c7d8dc;
+    --brand:#0f5e6b; --brand-2:#57b6a7; --brand-soft:#e8f3f5; --accent:#e8a13a; --gold:#d99a2b;
+    --bg:#ffffff; --page:#fbfcf9; --bg-soft:#f4f8f7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--page);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:3px solid rgba(15,94,107,.35);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(28,43,58,.06)}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+  .logo{font-size:26px;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+  .logo a{color:inherit}
+  .logo a:hover{text-decoration:none}
+  .logo span{color:var(--brand)}
+  .logo small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.14em}
+  nav.main{display:flex;gap:22px;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+  nav.main a{color:var(--ink);position:relative;padding:6px 0;line-height:1.5}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:999px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+  nav.main a:hover{text-decoration:none}
+  nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+  .page-hero{background:linear-gradient(135deg,var(--brand) 0%,#12809a 100%);color:#fff}
+  .page-hero .wrap{padding:36px 20px 34px;max-width:820px}
+  .page-hero .cat{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:2px 14px;font-size:12.5px;font-weight:700;letter-spacing:.08em;margin-bottom:14px}
+  .page-hero h1{font-size:clamp(24px,4vw,32px);line-height:1.5;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+  .page-hero .meta{margin-top:14px;font-size:13px;opacity:.92;display:flex;gap:16px;flex-wrap:wrap}
+  article.body{max-width:820px;margin:0 auto;padding:36px 20px 0}
+  article.body p{margin-bottom:18px;text-wrap:pretty}
+  article.body .lead{font-size:16.5px}
+  article.body h2{font-size:21px;font-weight:800;line-height:1.45;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative}
+  article.body h2::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+  article.body h3{font-size:17px;font-weight:700;margin:24px 0 10px}
+  article.body ul,article.body ol{margin:0 0 18px 1.4em}
+  article.body li{margin-bottom:7px;text-wrap:pretty}
+  .point-box{background:linear-gradient(180deg,var(--bg),var(--bg-soft));border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:24px 0;box-shadow:0 10px 30px rgba(28,43,58,.04)}
+  .point-box .box-title{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:8px}
+  .point-box p:last-child{margin-bottom:0}
+  .steps{list-style:none;margin-left:0;counter-reset:step}
+  .steps li{counter-increment:step;display:flex;gap:12px;align-items:flex-start}
+  .steps li::before{content:counter(step);flex:none;width:26px;height:26px;border-radius:50%;background:var(--brand);color:#fff;font-size:13.5px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-top:4px}
+  .sources{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:34px 0 0}
+  .sources h2{border:none;margin-top:0;padding-bottom:0}
+  .sources h2::after{display:none}
+  .sources ul{margin-bottom:0}
+  .related-terms{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+  .related-terms .lbl{font-weight:700;color:var(--sub)}
+  .related-terms a{background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:2px 12px;font-weight:700}
+  .back{max-width:820px;margin:0 auto;padding:30px 20px 6px;font-size:14.5px;font-weight:600}
+  footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);font-size:13px}
+  @media (max-width:640px){ .logo{font-size:22px} .site-inner{padding:12px 0} nav.main{gap:16px} }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <div class="logo"><a href="../index.html">臨床開発<span>インサイト</span></a>
+      <small>CLINICAL DEVELOPMENT INSIGHTS FOR JAPAN</small>
+    </div>
+    <nav class="main">
+      <a href="../index.html#latest">最新の解説</a>
+      <a href="../index.html#overseas">海外の動向</a>
+      <a href="../articles.html">記事一覧</a>
+      <a href="../index.html#training">トレーニング動画</a>
+      <a href="../index.html#about">このサイトについて</a>
+      <a href="../glossary.html">用語集</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="cat">海外動向</span>
+    <h1>FDA初のAIガイダンスを読み解く ― 治験で問われる「使用文脈」と「信頼性」</h1>
+    <div class="meta"><span>2026年12月12日</span><span>約8分で読める</span><span>対象：実務者向け</span></div>
+  </div>
+</div>
+
+<article class="body">
+  <p class="lead">「治験でAIを使いたいが、当局はどう見ているのか」。その答えの土台になる文書が、2025年1月にFDAが公表したドラフトガイダンス「Considerations for the Use of Artificial Intelligence to Support Regulatory Decision-Making for Drug and Biological Products（規制上の意思決定を支援するためのAI利用に関する考慮事項）」です。FDAが医薬品開発におけるAI利用について出した初のガイダンスであり、治験だけに限った文書ではありませんが、臨床試験でのAI利用はその中核テーマの一つです。本記事では、対象範囲、治験での具体例、核となる7ステップの信頼性評価、そして日本の実務への示唆を整理します。</p>
+
+  <h2>1. 何が公表されたのか</h2>
+  <p>FDAは2025年1月6日にこのドラフトガイダンスを発表し、翌1月7日に連邦官報（Federal Register）へ掲載されました（ドケット番号：FDA-2024-D-4689）。CDERを中心に、CBER、CDRH、CVM、オンコロジーセンター・オブ・エクセレンスなどが共同で作成した、センター横断の文書です。背景には、2016年から2023年の間にAIの要素を含む申請が500件を超えたというCDERの実務経験があります。もはやAIは一部の先進的な試験だけの話ではなく、当局側も「審査する側の物差し」を示す必要に迫られていた、という位置づけです。</p>
+  <p>位置づけとして押さえておきたいのは、これが<strong>ドラフト（案）</strong>である点です。パブリックコメントは2025年4月7日に締め切られましたが、2026年12月現在も最終化はされておらず、ドラフトのままです。ただし後述するように、2026年1月にはFDAとEMAが共同で「Good AI Practice」の10原則を公表しており、考え方の方向性自体は固まりつつあります。「ドラフトだから様子見」で済ませられる段階ではない、というのが実務感覚に近い読み方です。</p>
+
+  <h2>2. 対象になるAI、ならないAI</h2>
+  <p>このガイダンスの対象は、<strong>医薬品の安全性・有効性・品質に関する規制上の意思決定を支える情報やデータを生み出すAI</strong>です。段階としては非臨床、臨床、市販後、製造のライフサイクル全体が含まれます。</p>
+  <p>一方で、対象外も明示されています。一つは創薬（ドラッグディスカバリー）段階のAI。もう一つは、患者の安全性や医薬品の品質、試験結果の信頼性に影響しない「業務効率化」目的のAIで、社内ワークフローやリソース配分、申請書類のドラフト作成などが例として挙げられています。</p>
+  <p>つまり治験との関係で言えば、「試験運営の事務を楽にするAI」ではなく、<strong>被験者の安全性判断や試験結果の解釈に関わるAI</strong>が対象になります。たとえば、被験者の適格性を判定するAI、エンドポイント評価を支援するAI、リアルワールドデータやデジタルヘルス技術のデータを処理・解析するAIなどが想定されます。</p>
+
+  <h2>3. 治験での具体例 ― ガイダンスの「Drug A」事例</h2>
+  <p>ガイダンスには、枠組みを説明するための臨床開発の事例が収められています。ある薬剤（Drug A）では、懸念される有害反応のため、過去の試験では全参加者が投与後に24時間の入院モニタリングを受けていました。しかし過去のデータから、一部の参加者はその反応のリスクが低いことが分かってきた。そこで新しい試験では、AIモデルで参加者のリスクを層別化し、低リスクと判定された人は入院ではなく自宅での外来モニタリングにする、という提案がなされる――という事例です。</p>
+  <p>この事例でFDAが示した評価は示唆的です。AIが入院か外来かを決める唯一の判定材料であるため「モデルの影響度（model influence）」は高く、もし入院が必要な人を外来に振り分けてしまえば、生命に関わる有害反応に適切に対応できない恐れがあるため「意思決定の結果の重大さ（decision consequence）」も高い。よって、このAIのモデルリスクは高い、と位置づけられます。</p>
+  <div class="point-box">
+    <p class="box-title">実務ポイント</p>
+    <p>モデルリスクは「モデルの影響度」と「誤った判断が招く結果の重大さ」の掛け算で考えます。同じAIモデルでも、人が最終判断する補助として使うのか、AIの出力をそのまま判断に使うのかで、求められる立証の重さは大きく変わります。AIの「役割の設計」が、そのまま規制対応のコストを決めるのです。</p>
+  </div>
+
+  <h2>4. 核となる7ステップの信頼性評価フレームワーク</h2>
+  <p>ガイダンスの中心は、AIモデルの「信頼性（credibility）」を、その使用文脈（Context of Use：COU）ごとに評価するリスクベースの枠組みです。手順は次の7ステップです。</p>
+  <ol class="steps">
+    <li><span><strong>関心のある問いを定義する</strong> ― AIが答えるべき問い（意思決定の対象）を明確にする</span></li>
+    <li><span><strong>使用文脈（COU）を定義する</strong> ― その問いに対してAIが果たす役割と範囲、他のエビデンスとの関係を定める</span></li>
+    <li><span><strong>モデルリスクを評価する</strong> ― モデルの影響度と、意思決定の結果の重大さからリスクを見積もる</span></li>
+    <li><span><strong>信頼性評価の計画を立てる</strong> ― モデルと開発過程の記述、開発データ、学習過程、評価方法などを、リスクに見合う形で計画する</span></li>
+    <li><span><strong>計画を実行する</strong></span></li>
+    <li><span><strong>結果と計画からの逸脱を文書化する</strong></span></li>
+    <li><span><strong>COUに対するモデルの妥当性を判断する</strong> ― その用途に使ってよいかを結論づける</span></li>
+  </ol>
+  <p>あわせて重要なのが<strong>ライフサイクル維持</strong>の考え方です。AIモデルの性能は、使われるデータの変化などによって時間とともに変わり得ます。ガイダンスは、用途によっては性能のモニタリングや変更管理の計画をあらかじめ用意しておくことを求めています。またFDAは、特にステップ3と4の段階で、スポンサーが早期に相談することも勧めています。作り切ってから見せるのではなく、計画段階で当局と目線を合わせる、という姿勢です。</p>
+
+  <h2>5. その後の動き ― FDA・EMA共同の10原則（2026年1月）</h2>
+  <p>2026年1月14日、FDAとEMAは「Guiding Principles of Good AI Practice in Drug Development」を共同で公表しました。人間中心の設計、リスクベースのアプローチ、関連標準への準拠、明確な使用文脈、多分野の専門性の統合、データガバナンスと文書化、モデル設計・開発のベストプラクティス、リスクベースの性能評価、ライフサイクル管理、明確で本質的な情報提供、という10原則です。ドラフトガイダンスの「COU」と「リスクベース」という軸が、そのまま国際的な原則へ拡張された形であり、今後の各地域のガイダンス整備の土台になると位置づけられています。</p>
+
+  <h2>6. 日本の実務への示唆</h2>
+  <ul>
+    <li><strong>「何のために使うか」を先に言語化する。</strong> 国際共同治験でAIツールを使う場合、COUとモデルリスクの整理が事実上の前提になります。導入の検討段階から、この2点を文書化できる体制を作っておくことが重要です。</li>
+    <li><strong>ベンダー製AIでも責任はスポンサー側にある。</strong> 学習データの素性やモデルの更新履歴といった透明性は、契約や監査で確保しておく必要があります。「ベンダーがブラックボックスで分からない」は、当局への説明になりません。</li>
+    <li><strong>AI単独の判断は立証負担が跳ね上がる。</strong> 人間のレビューや別のエビデンスを組み合わせ、モデルの影響度を下げる設計は、リスク管理としてだけでなく、現実的な規制対応コストの観点からも有力な選択肢です。</li>
+    <li><strong>記録とライフサイクル管理をセットで考える。</strong> 導入時のバリデーションだけでなく、運用中の性能モニタリングと変更管理まで含めて計画することが求められる方向です。</li>
+  </ul>
+  <p>AIの活用そのものは、FDAもEMAも推進する立場です。問われているのは「使うかどうか」ではなく、「その使い方を、リスクに見合う形で説明できるかどうか」。この物差しを早めに自社の手順へ取り込んでおくことが、国際共同治験での競争力にもつながっていくはずです。</p>
+
+  <div class="sources">
+    <h2>一次情報・参考リンク</h2>
+    <ul>
+      <li><a href="https://www.fda.gov/regulatory-information/search-fda-guidance-documents/considerations-use-artificial-intelligence-support-regulatory-decision-making-drug-and-biological" target="_blank" rel="noopener">FDA ガイダンスページ：Considerations for the Use of Artificial Intelligence to Support Regulatory Decision-Making for Drug and Biological Products（ドラフト、2025年1月）</a></li>
+      <li><a href="https://www.fda.gov/news-events/press-announcements/fda-proposes-framework-advance-credibility-ai-models-used-drug-and-biological-product-submissions" target="_blank" rel="noopener">FDA プレスリリース（2025年1月6日）：FDA Proposes Framework to Advance Credibility of AI Models</a></li>
+      <li><a href="https://www.ema.europa.eu/en/documents/other/guiding-principles-good-ai-practice-drug-development_en.pdf" target="_blank" rel="noopener">EMA／FDA：Guiding Principles of Good AI Practice in Drug Development（2026年1月、PDF）</a></li>
+    </ul>
+  </div>
+
+  <div class="related-terms">
+    <span class="lbl">関連用語：</span>
+    <a href="../glossary.html">中央モニタリング</a>
+    <a href="../glossary.html">DCT</a>
+    <a href="../glossary.html">eCOA</a>
+    <a href="../glossary.html">GCP</a>
+  </div>
+</article>
+
+<p class="back"><a href="../articles.html?cat=kaigai">← 海外動向の一覧へ戻る</a>　<a href="../index.html">トップページへ戻る</a></p>
+
+<footer class="site">
+  <div class="wrap">
+        本サイトの情報は一般的な情報提供を目的としたものであり、個別の判断にあたっては必ず一次情報をご確認ください。
+  </div>
+</footer>
+
+</body>
+</html>

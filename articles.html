@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>解説一覧 | 臨床開発インサイト</title>
+<meta name="description" content="臨床開発インサイトの解説記事一覧。国内の治験・規制の解説と、海外の動向を新しい順に掲載。検索とカテゴリで絞り込めます。">
+<style>
+  :root{
+    --ink:#1c2b3a; --sub:#5a6b7c; --line:#dde5ec; --line-strong:#c7d8dc;
+    --brand:#0f5e6b; --brand-2:#57b6a7; --brand-soft:#e8f3f5; --accent:#e8a13a; --gold:#d99a2b;
+    --bg:#ffffff; --page:#fbfcf9; --bg-soft:#f4f8f7;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;scroll-padding-top:96px}
+  body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--page);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+  a{color:var(--brand);text-decoration:none}
+  a:hover{text-decoration:underline}
+  a:focus-visible{outline:3px solid rgba(15,94,107,.35);outline-offset:3px;border-radius:4px}
+  .wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+  header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(28,43,58,.06)}
+  .site-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+  .logo{font-size:26px;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+  .logo span{color:var(--brand)}
+  .logo small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.14em}
+  nav.main{display:flex;gap:22px;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+  nav.main a{color:var(--ink);position:relative;padding:6px 0;line-height:1.5}
+  nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:999px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform .18s ease}
+  nav.main a:hover{text-decoration:none}
+  nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+  .page-hero{background:linear-gradient(135deg,var(--brand) 0%,#12809a 100%);color:#fff}
+  .page-hero .wrap{padding:36px 20px 32px}
+  .page-hero .en{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+  .page-hero h1{font-size:clamp(25px,4vw,32px);line-height:1.4;font-weight:800;letter-spacing:-.01em;margin:4px 0 8px}
+  .page-hero p{font-size:15px;opacity:.94;max-width:720px;text-wrap:pretty}
+  .toolbar{position:sticky;top:var(--hh,96px);z-index:60;background:var(--page);padding:14px 0 10px;border-bottom:1px solid var(--line);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+  .toolbar label{font-size:13px;font-weight:700;color:var(--sub)}
+  .toolbar input{flex:1;min-width:220px;font-size:16px;font-family:inherit;padding:10px 14px;border:1px solid var(--line-strong);border-radius:999px;background:var(--bg);color:var(--ink)}
+  .toolbar input:focus{outline:3px solid rgba(15,94,107,.25);outline-offset:1px;border-color:var(--brand)}
+  .count{font-size:13px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .filters{display:flex;gap:8px;flex-wrap:wrap;padding:12px 0 2px}
+  .filter-chip{font:inherit;font-size:13px;font-weight:700;color:var(--brand);background:var(--bg);border:1px solid var(--line-strong);border-radius:999px;padding:4px 16px;cursor:pointer;line-height:1.7}
+  .filter-chip:hover{background:var(--brand-soft)}
+  .filter-chip.active{background:var(--brand);border-color:var(--brand);color:#fff}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;padding-top:20px}
+  .card{border:1px solid var(--line);border-radius:16px;padding:24px 20px 20px;background:var(--bg);display:flex;flex-direction:column;gap:9px;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(28,43,58,.05);transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease}
+  .card::before{content:"";position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+  .card:has(.cat.overseas)::before{background:linear-gradient(90deg,var(--gold),#f0c46c)}
+  .card:hover{transform:translateY(-3px);border-color:var(--line-strong);box-shadow:0 16px 36px rgba(28,43,58,.09)}
+  .card .cat{font-size:11.5px;font-weight:700;letter-spacing:.1em;color:var(--brand)}
+  .card .cat.overseas{color:#9a6a14}
+  .card h3{font-size:17px;line-height:1.5;font-weight:700;text-wrap:balance}
+  .card h3 a{color:inherit}
+  .card h3 a:hover{color:var(--brand)}
+  .card p{font-size:14px;line-height:1.75;color:var(--sub);flex:1;text-wrap:pretty}
+  .card .meta{font-size:12.5px;color:var(--sub);font-variant-numeric:tabular-nums}
+  .badge{display:inline-block;background:var(--brand-soft);color:var(--brand);border-radius:999px;padding:0 8px;font-size:11.5px;font-weight:700;white-space:nowrap}
+  .badge.sample{background:#fdf0dc;color:#9a6a14}
+  .badge.series{background:#dcefe9;color:var(--brand)}
+  .hooks{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 4px}
+  .hook{font-size:11.5px;font-weight:700;color:var(--brand);background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:1px 9px;line-height:1.7;white-space:nowrap}
+  .hook.level{background:#fdf0dc;border-color:#f3ddba;color:#9a6a14}
+  .hook.point{background:var(--bg);border-color:var(--line-strong);color:var(--sub)}
+  .more-wrap{padding:28px 0 4px;text-align:center}
+  .more-btn{font:inherit;font-size:14.5px;font-weight:700;color:var(--brand);background:var(--bg);border:1px solid var(--line-strong);border-radius:999px;padding:10px 34px;cursor:pointer}
+  .more-btn:hover{background:var(--brand-soft)}
+  .empty{padding:36px 0;font-size:14.5px;color:var(--sub)}
+  .back{padding:34px 0 6px;font-size:14.5px;font-weight:600}
+  footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);font-size:13px}
+  @media (max-width:640px){ .logo{font-size:22px} .site-inner{padding:12px 0} nav.main{gap:16px}
+    .toolbar{gap:8px;padding:10px 0 8px}
+    .toolbar label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+    .toolbar input{min-width:0}
+    .toolbar .count{white-space:nowrap;font-size:12.5px}
+  }
+  @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap site-inner">
+    <div class="logo">臨床開発<span>インサイト</span>
+      <small>CLINICAL DEVELOPMENT INSIGHTS FOR JAPAN</small>
+    </div>
+    <nav class="main">
+      <a href="index.html#latest">最新の解説</a>
+      <a href="index.html#overseas">海外の動向</a>
+      <a href="articles.html">記事一覧</a>
+      <a href="index.html#training">トレーニング動画</a>
+      <a href="index.html#about">このサイトについて</a>
+      <a href="glossary.html">用語集</a>
+    </nav>
+  </div>
+</header>
+
+<div class="page-hero">
+  <div class="wrap">
+    <span class="en">Articles</span>
+    <h1>解説一覧</h1>
+    <p>国内の治験・規制の解説と、海外の動向を新しい順に掲載しています。検索やカテゴリで絞り込めます。</p>
+  </div>
+</div>
+
+<main class="wrap">
+  <div class="toolbar">
+    <label for="articleSearch">記事を検索</label>
+    <input id="articleSearch" type="search" placeholder="例：キーワード、レベル、実務ポイント…">
+    <span class="count" id="articleCount"></span>
+  </div>
+  <div class="filters" role="group" aria-label="カテゴリで絞り込み">
+    <button type="button" class="filter-chip" data-cat="all">すべて</button>
+    <button type="button" class="filter-chip" data-cat="kaisetsu">解説</button>
+    <button type="button" class="filter-chip" data-cat="kaigai">海外動向</button>
+  </div>
+  <div class="cards" id="articleList"></div>
+  <p class="empty" id="noResults" hidden>該当する記事がありません。別の言葉で検索してみてください。</p>
+  <div class="more-wrap"><button type="button" class="more-btn" id="moreBtn" hidden>もっと見る</button></div>
+  <p class="back"><a href="index.html">← トップページへ戻る</a></p>
+</main>
+
+<footer class="site">
+  <div class="wrap">
+        本サイトの情報は一般的な情報提供を目的としたものであり、個別の判断にあたっては必ず一次情報をご確認ください。
+  </div>
+</footer>
+
+<script src="articles.js"></script>
+<script>
+  // ヘッダーの高さを測って、検索窓（ツールバー）の吸着位置を合わせる
+  var headerEl = document.querySelector('header.site');
+  function setHeaderHeight(){ document.documentElement.style.setProperty('--hh', headerEl.offsetHeight + 'px'); }
+  setHeaderHeight();
+  window.addEventListener('resize', setHeaderHeight);
+</script>
+<script>
+(function(){
+  var PAGE_SIZE = 9;
+  var state = { cat: 'all', query: '', shown: PAGE_SIZE };
+
+  var listEl = document.getElementById('articleList');
+  var countEl = document.getElementById('articleCount');
+  var noEl = document.getElementById('noResults');
+  var moreBtn = document.getElementById('moreBtn');
+  var searchEl = document.getElementById('articleSearch');
+  var chips = document.querySelectorAll('.filter-chip');
+
+  var params = new URLSearchParams(location.search);
+  if (params.get('cat') === 'kaigai' || params.get('cat') === 'kaisetsu') {
+    state.cat = params.get('cat');
+  }
+
+  function filtered() {
+    var q = state.query.trim().toLowerCase();
+    return ARTICLES.filter(function(a){
+      if (state.cat !== 'all' && a.cat !== state.cat) return false;
+      if (!q) return true;
+      return (a.title + ' ' + a.summary + ' ' + a.level + ' ' + a.point).toLowerCase().indexOf(q) >= 0;
+    });
+  }
+
+  function render() {
+    chips.forEach(function(chip){
+      var active = chip.getAttribute('data-cat') === state.cat;
+      chip.classList.toggle('active', active);
+      chip.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    var items = filtered();
+    renderArticleCards(listEl, items.slice(0, state.shown));
+    countEl.textContent = '全' + items.length + '件';
+    noEl.hidden = items.length > 0;
+    moreBtn.hidden = state.shown >= items.length;
+  }
+
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      state.cat = chip.getAttribute('data-cat');
+      state.shown = PAGE_SIZE;
+      render();
+    });
+  });
+  searchEl.addEventListener('input', function(){
+    state.query = searchEl.value;
+    state.shown = PAGE_SIZE;
+    render();
+  });
+  moreBtn.addEventListener('click', function(){
+    state.shown += PAGE_SIZE;
+    render();
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>E6(R3)とGCP省令改正Single IRB（一括審査）の原則化 | 臨床開発インサイト</title>
+<meta name="description" content="連載「E6(R3)と日本のGCP省令改正」第3回。多施設共同治験で治験依頼者等が一つの治験審査委員会へ直接、一括した審査を依頼することが原則になる変更と、PMDAの運用イメージ、実務への影響を解説します。">
+<style>
+:root{
+--ink:#1c2b3a; --sub:#5a6b7c; --line:#dde5ec; --line-strong:#c7d8dc;
+--brand:#0f5e6b; --brand-2:#57b6a7; --brand-soft:#e8f3f5; --accent:#e8a13a; --gold:#d99a2b;
+--bg:#ffffff; --page:#fbfcf9; --bg-soft:#f4f8f7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:96px}
+body{font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Noto Sans JP",sans-serif;color:var(--ink);background:var(--page);line-height:1.8;font-size:16px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
+a{color:var(--brand);text-decoration:none}
+a:hover{text-decoration:underline}
+a:focus-visible{outline:3px solid rgba(15,94,107,.35);outline-offset:3px;border-radius:4px}
+.wrap{max-width:1020px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:rgba(255,255,255,.94);backdrop-filter:blur(10px);position:sticky;top:0;z-index:100;box-shadow:0 1px 8px rgba(28,43,58,.06)}
+.site-inner{display:flex;align-items:center;justify-content:space-between;padding:16px 0;gap:16px;flex-wrap:wrap}
+.logo{font-size:26px;font-weight:800;letter-spacing:.04em;color:var(--ink)}
+.logo a{color:inherit}
+.logo a:hover{text-decoration:none}
+.logo span{color:var(--brand)}
+.logo small{display:block;font-size:11px;font-weight:600;color:var(--sub);letter-spacing:.14em}
+nav.main{display:flex;gap:22px;font-size:14.5px;font-weight:600;flex-wrap:wrap}
+nav.main a{color:var(--ink);position:relative;padding:6px 0;line-height:1.5}
+nav.main a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:2px;border-radius:999px;background:var(--brand);transform:scaleX(0);transform-origin:left;transition:transform.18s ease}
+nav.main a:hover{text-decoration:none}
+nav.main a:hover::after,nav.main a:focus-visible::after{transform:scaleX(1)}
+.page-hero{background:linear-gradient(135deg,var(--brand) 0%,#12809a 100%);color:#fff}
+.page-hero.wrap{padding:36px 20px 34px;max-width:820px}
+.page-hero.cat{display:inline-block;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.42);border-radius:999px;padding:2px 14px;font-size:12.5px;font-weight:700;letter-spacing:.08em;margin-bottom:14px}
+.page-hero h1{font-size:clamp(24px,4vw,32px);line-height:1.5;font-weight:800;letter-spacing:-.01em;text-wrap:balance}
+.page-hero.meta{margin-top:14px;font-size:13px;opacity:.92;display:flex;gap:16px;flex-wrap:wrap}
+article.body{max-width:820px;margin:0 auto;padding:36px 20px 0}
+article.body p{margin-bottom:18px;text-wrap:pretty}
+article.body.lead{font-size:16.5px}
+article.body h2{font-size:21px;font-weight:800;line-height:1.45;margin:38px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line);position:relative}
+article.body h2::after{content:"";position:absolute;left:0;bottom:-1px;width:72px;height:3px;border-radius:999px;background:linear-gradient(90deg,var(--brand),var(--brand-2))}
+article.body h3{font-size:17px;font-weight:700;margin:24px 0 10px}
+article.body ul,article.body ol{margin:0 0 18px 1.4em}
+article.body li{margin-bottom:7px;text-wrap:pretty}
+.point-box{background:linear-gradient(180deg,var(--bg),var(--bg-soft));border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:24px 0;box-shadow:0 10px 30px rgba(28,43,58,.04)}
+.point-box.box-title{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:8px}
+.point-box p:last-child{margin-bottom:0}
+.fig-title{font-size:12.5px;font-weight:800;color:var(--sub);letter-spacing:.08em;margin:26px 0 10px}
+.structure{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:6px 0 22px}
+.struct-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.struct-box.sb-title{font-weight:800;font-size:14.5px;margin-bottom:8px}
+.struct-box.sb-title span{color:var(--brand)}
+.struct-box ul{margin:0 0 0 1.3em;font-size:14px}
+.struct-box li{margin-bottom:5px}
+.struct-arrow{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--brand);font-weight:800}
+@media (max-width:640px){.structure{grid-template-columns:1fr}.struct-arrow{transform:rotate(90deg)}}
+.series-box{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:34px 0 0}
+.series-box.box-title{font-size:13px;font-weight:800;color:var(--brand);letter-spacing:.08em;margin-bottom:10px}
+.series-box ol{margin:0 0 6px 1.4em}
+.series-box li{margin-bottom:6px}
+.series-box.current{font-weight:700}
+.sources{background:var(--bg);border:1px solid var(--line);border-radius:16px;padding:20px 24px;margin:20px 0 0}
+.sources h2{border:none;margin-top:0;padding-bottom:0;font-size:18px}
+.sources h2::after{display:none}
+.sources ul{margin-bottom:0}
+.related-terms{margin-top:26px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px}
+.related-terms.lbl{font-weight:700;color:var(--sub)}
+.related-terms a{background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:999px;padding:2px 12px;font-weight:700}
+.back{max-width:820px;margin:0 auto;padding:30px 20px 6px;font-size:14.5px;font-weight:600}
+footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--sub);font-size:13px}
+@media (max-width:640px){.logo{font-size:22px}.site-inner{padding:12px 0} nav.main{gap:16px}}
+@media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important}}
+</style>
+</head>
+<body>
+
+<header class="site">
+<div class="wrap site-inner">
+<div class="logo"><a href="../index.html">臨床開発<span>インサイト</span></a>
+<small>CLINICAL DEVELOPMENT INSIGHTS FOR JAPAN</small>
+</div>
+<nav class="main">
+<a href="../index.html#latest">最新の解説</a>
+<a href="../index.html#overseas">海外の動向</a>
+<a href="../articles.html">記事一覧</a>
+<a href="../index.html#training">トレーニング動画</a>
+<a href="../index.html#about">このサイトについて</a>
+<a href="../glossary.html">用語集</a>
+</nav>
+</div>
+</header>
+
+<div class="page-hero">
+<div class="wrap">
+<span class="cat">解説 ｜ 連載「E6(R3)と日本のGCP省令改正」第3回</span>
+<h1>Single IRB（一括審査）の原則化</h1>
+<div class="meta"><span>2026年12月12日</span><span>約5分で読める</span><span>対象：実務者向け</span></div>
+</div>
+</div>
+
+<article class="body">
+<p class="lead">第3回は、今回の改正の中で実務の姿が最も大きく変わる論点、一括審査（Single IRB）の原則化を取り上げます。多施設共同治験では、治験依頼者等が一つの治験審査委員会（IRB）へ直接、一括した審査を依頼することが原則になります。何がどう変わるのか、なぜ変えるのか、そしてPMDAが示す運用イメージと実務への影響を整理します。</p>
+
+<h2>1. 何が変わるのか</h2>
+<p>これまでの日本の治験では、治験の審査は実施医療機関ごとに行われるのが通例でした。実施医療機関の長が自機関のIRB（または共同で利用するIRB）に調査審議を依頼し、施設ごとに審査を受けるため、多施設共同治験では施設の数だけ手続きと様式の違いに対応する必要がありました。</p>
+<p>省令案では、一つの治験実施計画書に基づき複数の実施医療機関で共同して実施する治験については、<strong>治験依頼者等が一の治験審査委員会に一括した審査を直接依頼することを原則</strong>としています。これに伴い、治験に係る文書の作成主体も治験依頼者等へ移ります。一方で、実施医療機関の長は、自機関で実施する（または実施していた）治験の審査内容について、その審査を行ったIRBに質問できることが定められ、施設側が審査から切り離されるわけではありません。また、文書については治験依頼者等と治験責任医師の双方の確認を求める規定も置かれ、現場で適切に運用されるための手当てがなされています。</p>
+<p class="fig-title">図：審査の依頼の流れの変化</p>
+<div class="structure">
+<div class="struct-box">
+<p class="sb-title">従来 <span>（施設ごとの審査）</span></p>
+<ul>
+<li>実施医療機関の長が、各施設のIRBへ調査審議を依頼</li>
+<li>施設ごとに審査・手続き・様式が異なる</li>
+<li>多施設共同治験では施設数分の対応が必要</li>
+</ul>
+</div>
+<div class="struct-arrow" aria-hidden="true">→</div>
+<div class="struct-box">
+<p class="sb-title">改正後 <span>（一括審査が原則）</span></p>
+<ul>
+<li>治験依頼者等が、一つのIRBへ直接、一括した審査を依頼</li>
+<li>文書の作成主体は治験依頼者等（責任医師との双方確認あり）</li>
+<li>実施医療機関の長は、審査したIRBへ質問できる</li>
+</ul>
+</div>
+</div>
+
+<h2>2. なぜ変えるのか</h2>
+<p>背景には、施設ごとの審査がもたらす負担と、審査の質のばらつきへの指摘があります。手続き、様式、費用、開催頻度が施設ごとに異なることは、依頼者と医療機関双方の負荷であり、国際共同治験への日本の参加を妨げる要因の一つとされてきました。欧米では、米国のコモン・ルールやEUの臨床試験規則のもとで単一のIRBによる審査が一般的です。政府の規制改革実施計画（2026年7月閣議決定）でも、一括審査の普及促進が求められ、欧米と同程度の水準を目標に実施状況の数値目標を設定する方向性が示されています。国際水準の治験実施体制を整えるための、制度側の回答がSingle IRBの原則化だと言えます。</p>
+
+<h2>3. PMDAが示す運用イメージ</h2>
+<p>PMDAは、GCP省令改正後のSingle IRB導入を見据え、2026年6月の信頼性保証部説明会などの内容を踏まえた「Single IRB導入（運用イメージ）」の資料を同年9月に公表しました。治験エコシステム導入推進事業での議論や、省令案のパブリックコメント時の資料を参考に作成されたものです。</p>
+<p>運用の前提の一つとして挙げられるのが、説明文書・同意文書の共通様式（ICF共通テンプレート）の活用です。厚生労働省は2024年7月の通知で共通テンプレートの使用を推奨しており、依頼者は原則として共通テンプレートで説明文書（案）を作成し、医療機関側は編集が許容された箇所（治験責任医師名、医療機関名、費用に関する部分など）以外は変更しない、といった運用の方向性が議論されています。様式が揃うことは、一つのIRBが全施設分を審査する前提条件でもあります。</p>
+<div class="point-box">
+<p class="box-title">注意点</p>
+<p>PMDAの運用イメージ資料は、パブリックコメント時点の情報に基づいており、今後変更される可能性があるとPMDA自身が明記しています。実際の運用は、公布されるGCP省令の内容をもって対応することが求められます。本記事の内容も、省令案と公表資料に基づくものである点にご留意ください。</p>
+</div>
+
+<h2>4. 実務への影響</h2>
+<ul>
+<li><strong>治験依頼者等</strong> ― 一括審査を担うIRBの選定、契約、手順の整備が新たな実務になります。ICF共通テンプレートの徹底も含め、施設横断の文書管理の比重が増します。</li>
+<li><strong>実施医療機関</strong> ― 自機関のIRBではない委員会の審査を受ける体制づくりが必要です。施設固有の事情（実施体制、地域性など）を、審査の場にどう伝えるかが課題になります。</li>
+<li><strong>治験審査委員会</strong> ― 一括審査の受け手となるIRBには、複数施設分を担う体制と質が求められます。国際共同治験に対応できるよう、プロトコールや治験薬概要書、ICFを英文で審査できるIRBの育成も、政策上の課題として挙げられています。</li>
+</ul>
+<p>次回・最終回は、施行までの移行期間に何を準備すべきかを、チェックリストの形で整理します。</p>
+
+<div class="series-box">
+    <p class="box-title">連載「E6(R3)と日本のGCP省令改正」</p>
+    <ol>
+      <li><a href="e6r3-gcp-part1.html">第1回：全体像 ― GCPは「原則」で考える時代へ</a></li>
+      <li><a href="e6r3-gcp-part2.html">第2回：基本原則とデータガバナンス</a></li>
+      <li class="current">第3回：Single IRB（一括審査）の原則化（本記事）</li>
+      <li><a href="e6r3-gcp-part4.html">第4回：移行への備え ― チェックリスト</a></li>
+    </ol>
+  </div>
+
+<div class="sources">
+<h2>一次情報・参考リンク</h2>
+<ul>
+<li><a href="https://www.pmda.go.jp/files/000282975.pdf" target="_blank" rel="noopener">PMDA：Single IRB導入（運用イメージ）について（PDF、2026年9月30日）</a></li>
+<li><a href="https://public-comment.e-gov.go.jp/pcm/download?seqNo=0000318826" target="_blank" rel="noopener">e-Gov パブリック・コメント：医薬品の臨床試験の実施の基準に関する省令等の一部を改正する省令（案）（概要）（PDF）</a></li>
+</ul>
+</div>
+
+<div class="related-terms">
+<span class="lbl">関連用語：</span>
+<a href="../glossary.html">IRB</a>
+<a href="../glossary.html">ICF</a>
+<a href="../glossary.html">GCP</a>
+</div>
+</article>
+
+<p class="back"><a href="../articles.html">← 解説一覧へ戻る</a>　<a href="../index.html">トップページへ戻る</a></p>
+
+<footer class="site">
+<div class="wrap">
+本サイトの情報は一般的な情報提供を目的としたものであり、個別の判断にあたっては必ず一次情報をご確認ください。省令改正の内容は、公布される省令の情報をもってご対応ください。
+</div>
+</footer>
+
+</body>
+</html>
