@@ -71,6 +71,11 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important}}
 
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.plist{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 22px}
+.plist .pi{display:flex;gap:10px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg);font-size:14px;align-items:flex-start;margin:0}
+.plist .pi b{color:var(--brand);font-weight:800;flex:none}
+@media (max-width:640px){.plist{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -106,19 +111,8 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px
 
 <h2>1. 基本原則が省令に入る</h2>
 <p>E6(R3)の原則は11項目です。省令案の概要でも、これに対応する「治験における基本原則」として、次のような事項が並べられています。</p>
-<ul>
-<li>倫理的な原則に基づいて治験を行うこと</li>
-<li>インフォームド・コンセントを得ること</li>
-<li>治験審査委員会による審査を受けること</li>
-<li>治験の目的に照らした科学的合理性を確保すること</li>
-<li>適格な者が治験を計画し、実施すること</li>
-<li>治験の計画及び実施に治験の質が考慮されること</li>
-<li>治験参加者のリスク、収集されるデータの重要性、治験参加者と治験責任医師の負担を考慮すること</li>
-<li>科学的に妥当かつ実施可能な内容が、治験実施計画書に明確かつ簡潔に記載されること</li>
-<li>信頼できる結果が得られること</li>
-<li>治験に従事する者の役割と責任を明確にし、適切に文書に記録すること</li>
-<li>治験使用薬の適切な製造管理及び品質管理が行われること</li>
-</ul>
+<p class="fig-title">図：省令案の基本原則（11項目）</p>
+<div class="plist"><p class="pi"><b>1</b><span>倫理的な原則に基づいて治験を行うこと</span></p><p class="pi"><b>2</b><span>インフォームド・コンセントを得ること</span></p><p class="pi"><b>3</b><span>治験審査委員会による審査を受けること</span></p><p class="pi"><b>4</b><span>治験の目的に照らした科学的合理性を確保すること</span></p><p class="pi"><b>5</b><span>適格な者が治験を計画し、実施すること</span></p><p class="pi"><b>6</b><span>治験の計画及び実施に治験の質が考慮されること</span></p><p class="pi"><b>7</b><span>治験参加者のリスク、収集されるデータの重要性、治験参加者と治験責任医師の負担を考慮すること</span></p><p class="pi"><b>8</b><span>科学的に妥当かつ実施可能な内容が、治験実施計画書に明確かつ簡潔に記載されること</span></p><p class="pi"><b>9</b><span>信頼できる結果が得られること</span></p><p class="pi"><b>10</b><span>治験に従事する者の役割と責任を明確にし、適切に文書に記録すること</span></p><p class="pi"><b>11</b><span>治験使用薬の適切な製造管理及び品質管理が行われること</span></p></div>
 <p>原則が省令の前面に置かれる意味は小さくありません。細則はあらゆる場面を書き切れませんが、原則があれば「条文に直接の定めがない場面でも、原則に照らして判断する」という土台ができます。監査や適合性調査の場面でも、「手順に従ったか」だけでなく「原則に照らして妥当だったか」が問われる方向へ、評価の軸が広がっていくと考えられます。</p>
 
 <h2>2. 「被験者」から「治験参加者」へ</h2>

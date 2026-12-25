@@ -69,6 +69,12 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
 
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.docgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:6px 0 22px}
+.doc-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.doc-box .db-title{font-weight:800;font-size:14.5px;margin-bottom:8px;color:var(--brand)}
+.doc-box p{font-size:14px;margin:0}
+@media (max-width:640px){.docgrid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -104,11 +110,12 @@
 
   <h2>1. M11とは何か ― 3つの文書のセット</h2>
   <p>M11は、正式名称を「Clinical Electronic Structured Harmonised Protocol（CeSHarP）」といい、次の3つの文書から構成されます。</p>
-  <ul>
-    <li><strong>ガイドライン</strong> ― 構造化されたプロトコールの設計原則と、その考え方を示す文書</li>
-    <li><strong>テンプレート</strong> ― プロトコールの目次構成、共通の見出し、各セクションに何を書くかの指示を定めた文書。タイトルページと改訂履歴のページに続き、14の番号付きセクションで構成されます</li>
-    <li><strong>技術仕様（Technical Specification）</strong> ― プロトコールの各情報要素について、定義や必須／任意／条件付きといった区分を定め、プロトコール情報をシステム間で電子的に交換できるようにするための文書</li>
-  </ul>
+  <p class="fig-title">図：M11を構成する3つの文書</p>
+<div class="docgrid">
+<div class="doc-box"><p class="db-title">ガイドライン</p><p>構造化されたプロトコールの設計原則と、その考え方を示す文書</p></div>
+<div class="doc-box"><p class="db-title">テンプレート</p><p>プロトコールの目次構成、共通の見出し、各セクションに何を書くかの指示を定めた文書。タイトルページと改訂履歴のページに続き、14の番号付きセクションで構成されます</p></div>
+<div class="doc-box"><p class="db-title">技術仕様（Technical Specification）</p><p>プロトコールの各情報要素について、定義や必須／任意／条件付きといった区分を定め、プロトコール情報をシステム間で電子的に交換できるようにするための文書</p></div>
+</div>
   <p>対象は、医薬品の介入型臨床試験のプロトコール全般で、フェーズや疾患領域を問いません。単に「文書の様式を揃える」だけでなく、技術仕様によってプロトコールの内容がデータ要素として定義される点が特徴です。つまり、プロトコールが「人が読む文書」であると同時に「機械が扱える構造化データ」になることを目指しています。</p>
 
   <h2>2. なぜ標準化が必要だったのか</h2>

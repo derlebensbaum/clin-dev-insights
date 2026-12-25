@@ -65,6 +65,18 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
 
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.structure{display:grid;grid-template-columns:1fr auto 1fr;gap:12px;align-items:stretch;margin:6px 0 22px}
+.struct-box{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--bg)}
+.struct-box .sb-title{font-weight:800;font-size:14.5px;margin-bottom:8px}
+.struct-box .sb-title span{color:var(--brand)}
+.struct-box ul{margin:0 0 0 1.3em;font-size:14px}
+.struct-box li{margin-bottom:5px}
+.struct-arrow{display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--brand);font-weight:800}
+.chips{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin:6px 0 22px}
+.chip{background:var(--brand-soft);border:1px solid #d7e8ea;border-radius:10px;padding:8px 12px;font-size:13.5px;font-weight:700;color:var(--brand)}
+@media (max-width:640px){.structure{grid-template-columns:1fr}.struct-arrow{transform:rotate(90deg)}.chips{grid-template-columns:1fr}}
+.fig-title{font-weight:800;font-size:14px;color:var(--brand);margin:18px 0 8px}
 </style>
 </head>
 <body>
@@ -105,8 +117,12 @@
 <p>ただし後述するように、2026年1月にはFDAとEMAが共同で「Good AI Practice」の10原則を公表しており、考え方の方向性自体は固まりつつあります。「ドラフトだから様子見」で済ませられる段階ではない、というのが実務感覚に近い読み方です。</p>
 
   <h2>2. 対象になるAI、ならないAI</h2>
-  <p>このガイダンスの対象は、<strong>医薬品の安全性・有効性・品質に関する規制上の意思決定を支える情報やデータを生み出すAI</strong>です。段階としては非臨床、臨床、市販後、製造のライフサイクル全体が含まれます。</p>
-  <p>一方で、対象外も明示されています。一つは創薬（ドラッグディスカバリー）段階のAI。もう一つは、患者の安全性や医薬品の品質、試験結果の信頼性に影響しない「業務効率化」目的のAIで、社内ワークフローやリソース配分、申請書類のドラフト作成などが例として挙げられています。</p>
+  <p class="fig-title">図：ガイダンスの対象になるAI、ならないAI</p>
+<div class="structure">
+<div class="struct-box"><p class="sb-title">対象 <span>（規制上の意思決定を支えるAI）</span></p><ul><li>医薬品の安全性・有効性・品質に関する規制上の意思決定を支える情報やデータを生み出すAI</li><li>段階は非臨床、臨床、市販後、製造のライフサイクル全体</li></ul></div>
+<div class="struct-arrow" aria-hidden="true">／</div>
+<div class="struct-box"><p class="sb-title">対象外</p><ul><li>創薬（ドラッグディスカバリー）段階のAI</li><li>患者の安全性や医薬品の品質、試験結果の信頼性に影響しない「業務効率化」目的のAI（社内ワークフロー、リソース配分、申請書類のドラフト作成など）</li></ul></div>
+</div>
   <p>つまり治験との関係で言えば、「試験運営の事務を楽にするAI」ではなく、<strong>被験者の安全性判断や試験結果の解釈に関わるAI</strong>が対象になります。たとえば、被験者の適格性を判定するAI、エンドポイント評価を支援するAI、リアルワールドデータやデジタルヘルス技術のデータを処理・解析するAIなどが想定されます。</p>
 
   <h2>3. 治験での具体例 ― ガイダンスの「Drug A」事例</h2>
@@ -134,7 +150,8 @@
 
   <h2>5. その後の動き ― FDA・EMA共同の10原則（2026年1月）</h2>
   <p>2026年1月14日、FDAとEMAは「Guiding Principles of Good AI Practice in Drug Development」を共同で公表しました。</p>
-<p>人間中心の設計、リスクベースのアプローチ、関連標準への準拠、明確な使用文脈、多分野の専門性の統合、データガバナンスと文書化、モデル設計・開発のベストプラクティス、リスクベースの性能評価、ライフサイクル管理、明確で本質的な情報提供、という10原則です。</p>
+<p>次の10原則です。</p>
+<div class="chips"><span class="chip">人間中心の設計</span><span class="chip">リスクベースのアプローチ</span><span class="chip">関連標準への準拠</span><span class="chip">明確な使用文脈</span><span class="chip">多分野の専門性の統合</span><span class="chip">データガバナンスと文書化</span><span class="chip">モデル設計・開発のベストプラクティス</span><span class="chip">リスクベースの性能評価</span><span class="chip">ライフサイクル管理</span><span class="chip">明確で本質的な情報提供</span></div>
 <p>ドラフトガイダンスの「COU」と「リスクベース」という軸が、そのまま国際的な原則へ拡張された形であり、今後の各地域のガイダンス整備の土台になると位置づけられています。</p>
 
   <h2>6. 日本の実務への示唆</h2>

@@ -71,6 +71,15 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
 
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.bars{margin:6px 0 22px;display:grid;gap:8px}
+.bar-row{display:grid;grid-template-columns:180px 1fr 64px;gap:10px;align-items:center;font-size:13.5px}
+.bar-label{font-weight:700;color:var(--ink)}
+.bar-track{background:var(--bg-soft);border:1px solid var(--line);border-radius:999px;height:16px;overflow:hidden}
+.bar-fill{display:block;height:100%;background:#b9cfd6;border-radius:999px}
+.bar-fill.new{background:var(--brand)}
+.bar-val{font-weight:800;color:var(--brand)}
+@media (max-width:640px){.bar-row{grid-template-columns:122px 1fr 56px;font-size:12.5px}}
 </style>
 </head>
 <body>
@@ -95,7 +104,7 @@
   <div class="wrap">
     <span class="cat">海外の動向</span>
     <h1>欧州が治験のスピードで巻き返す ― EUバイオテック法案と承認期間「106日→75日」</h1>
-    <div class="meta"><span>2026年12月13日</span><span>約4分で読める</span><span>対象：実務者向け</span></div>
+    <div class="meta"><span>2026年12月13日</span><span>約5分で読める</span><span>対象：実務者向け</span></div>
   </div>
 </div>
 
@@ -128,7 +137,15 @@
       </ul>
     </div>
   </div>
-  <p>短縮を可能にする仕掛けとして、多国籍治験の評価を主導する「報告加盟国（Reporting Member State）」の役割を強化し、科学的評価と倫理審査を統合・連携させること、バリデーションと評価を並行して進めることが掲げられています。審査を「束ねて、並行して」進めることで日数を削る設計は、日本で進む一括審査（Single IRB）の原則化と発想が重なります。</p>
+  <p class="fig-title">図：期間の長さで比べる</p>
+<div class="bars">
+<div class="bar-row"><span class="bar-label">初回承認（現行）</span><span class="bar-track"><span class="bar-fill" style="width:100%"></span></span><span class="bar-val">約106日</span></div>
+<div class="bar-row"><span class="bar-label">初回承認（法案）</span><span class="bar-track"><span class="bar-fill new" style="width:71%"></span></span><span class="bar-val">75日</span></div>
+<div class="bar-row"><span class="bar-label">初回承認（法案・RFIなし）</span><span class="bar-track"><span class="bar-fill new" style="width:44%"></span></span><span class="bar-val">47日</span></div>
+<div class="bar-row"><span class="bar-label">実質的変更（現行）</span><span class="bar-track"><span class="bar-fill" style="width:91%"></span></span><span class="bar-val">96日</span></div>
+<div class="bar-row"><span class="bar-label">実質的変更（法案）</span><span class="bar-track"><span class="bar-fill new" style="width:44%"></span></span><span class="bar-val">47日</span></div>
+</div>
+<p>短縮を可能にする仕掛けとして、多国籍治験の評価を主導する「報告加盟国（Reporting Member State）」の役割を強化し、科学的評価と倫理審査を統合・連携させること、バリデーションと評価を並行して進めることが掲げられています。審査を「束ねて、並行して」進めることで日数を削る設計は、日本で進む一括審査（Single IRB）の原則化と発想が重なります。</p>
 
   <h2>2. 期間短縮以外のポイント</h2>
   <ul>

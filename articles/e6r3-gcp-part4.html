@@ -70,6 +70,14 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px
 @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important}}
 
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.timeline{position:relative;margin:6px 0 22px;padding-left:24px;border-left:2px solid var(--line-strong)}
+.tl-item{position:relative;padding-bottom:16px}
+.tl-item:last-child{padding-bottom:2px}
+.tl-item::before{content:"";position:absolute;left:-31px;top:7px;width:12px;height:12px;border-radius:50%;background:var(--brand);border:2px solid #fff;box-shadow:0 0 0 2px var(--line-strong)}
+.tl-item .when{font-weight:800;color:var(--brand);font-size:14px;letter-spacing:.02em}
+.tl-item p{margin:2px 0 0}
+.fig-title{font-weight:800;font-size:14px;color:var(--brand);margin:18px 0 8px}
 </style>
 </head>
 <body>
@@ -106,6 +114,12 @@ footer.site{margin-top:56px;border-top:1px solid var(--line);padding:26px 0 40px
 <h2>1. スケジュールの読み方</h2>
 <p>まず前提の確認です。現時点で効力を持つのは現行のGCP省令であり、改正の内容は「案」の段階です。準備の進め方としては、①原則や考え方に関わる部分（第2回）は案の段階でも方向性が固まっているため先行できる、②様式や手続きの細部は公布後の条文とGCPガイダンスを待って確定する、という切り分けが現実的です。</p>
 <p>経過措置は、施行の日（2027年4月1日の予定）から3年を経過する日までに開始した治験については、従前の例によることができる、という設計です。</p>
+<p class="fig-title">図：経過措置のイメージ</p>
+<div class="timeline">
+<div class="tl-item"><span class="when">2027年4月1日（予定）</span><p>改正GCP省令の施行</p></div>
+<div class="tl-item"><span class="when">施行から3年以内に開始した治験</span><p>従前の例によることもできる（経過措置）</p></div>
+<div class="tl-item"><span class="when">施行から3年を経過した後に開始する治験</span><p>新しいルールが適用される</p></div>
+</div>
 <p>ただし国際共同治験では、EUで2025年7月から、米国でも2025年9月の最終ガイダンス発出以降、E6(R3)前提の運用が進んでいます。国内の経過措置は「国内だけの治験」の移行期間と捉え、国際共同治験についてはR3の考え方への適合を先行させるのが安全です。</p>
 
 <h2>2. 領域別チェックリスト</h2>

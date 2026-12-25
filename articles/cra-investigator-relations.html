@@ -62,6 +62,13 @@
   @media (prefers-reduced-motion: reduce){ html{scroll-behavior:auto} *,*::before,*::after{transition:none!important} }
 
   html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0 22px}
+.fbox{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--bg)}
+.fbox .fb-title{font-weight:800;font-size:14.5px;margin-bottom:6px;color:var(--brand)}
+.fbox p{font-size:14px;margin:0}
+@media (max-width:640px){.fgrid{grid-template-columns:1fr}}
+.fig-title{font-weight:800;font-size:14px;color:var(--brand);margin:18px 0 8px}
 </style>
 </head>
 <body>
@@ -116,12 +123,13 @@
 <p>一方で医師の多忙さは突出しており、接点の持ち方には施設ごとの階層構造を踏まえた工夫が要ります。三つの国・地域に共通するのは、総じて「決まれば速い」こと、そして最初の信頼関係の作り方がその後の速度を決めることです。</p>
 
   <h2>5. 違いを生む要因は、だいたい4つ</h2>
-  <ul>
-    <li><strong>誰が実務の窓口か</strong> ― CRCのような支援職が制度として根づいているかで、CRAの接点の形が変わります</li>
-    <li><strong>治験が医師のキャリアや収入にどう位置づくか</strong> ― 研究が「本業の一部」か「診療の合間の社会貢献」かで、医師側の温度感が変わります</li>
-    <li><strong>コミュニケーションの直接性</strong> ― 率直に指摘し合う文化か、調整を重んじる文化か</li>
-    <li><strong>時間と契約の感覚</strong> ― 会議の進め方、締切への向き合い方、約束の言語化の度合い</li>
-  </ul>
+  <p class="fig-title">図：違いを生む4つの要因</p>
+<div class="fgrid">
+<div class="fbox"><p class="fb-title">誰が実務の窓口か</p><p>CRCのような支援職が制度として根づいているかで、CRAの接点の形が変わります</p></div>
+<div class="fbox"><p class="fb-title">治験が医師のキャリアや収入にどう位置づくか</p><p>研究が「本業の一部」か「診療の合間の社会貢献」かで、医師側の温度感が変わります</p></div>
+<div class="fbox"><p class="fb-title">コミュニケーションの直接性</p><p>率直に指摘し合う文化か、調整を重んじる文化か</p></div>
+<div class="fbox"><p class="fb-title">時間と契約の感覚</p><p>会議の進め方、締切への向き合い方、約束の言語化の度合い</p></div>
+</div>
   <p>逆に言えば、初めて関わる国の施設と仕事をするときは、この4点を先に観察すると、その土地での「普通」が見えてきます。</p>
 
   <div class="point-box">
