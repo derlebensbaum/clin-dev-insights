@@ -23,7 +23,7 @@ var ARTICLES = [
     cat: 'kaisetsu', slug: 'e6r3-gcp-part3', series: 'E6(R3)と日本のGCP省令改正', part: 3,
     title: 'E6(R3)とGCP省令改正【第3回】Single IRB（一括審査）の原則化',
     summary: '連載の第3回。多施設共同治験で、治験依頼者等が一つの治験審査委員会へ直接、一括した審査を依頼することが原則になる変更を、従来との対比図とともに解説。PMDAの運用イメージと、依頼者・医療機関・IRBへの影響も整理します。',
-    date: '2026-12-12', chars: 2322, level: '実務者向け', point: '対比図あり', sample: false
+    date: '2026-12-12', chars: 2307, level: '実務者向け', point: '対比図あり', sample: false
   },
   {
     cat: 'kaisetsu', slug: 'e6r3-gcp-part2', series: 'E6(R3)と日本のGCP省令改正', part: 2,
@@ -59,19 +59,19 @@ var ARTICLES = [
     cat: 'kaigai', slug: 'fda-ai-guidance',
     title: 'FDA初のAIガイダンスを読み解く ― 治験で問われる「使用文脈」と「信頼性」',
     summary: '2025年1月に公表されたFDA初のAIガイダンス（ドラフト）は、治験を含む医薬品ライフサイクル全体が対象です。使用文脈（COU）とモデルリスクに応じた7ステップの信頼性評価、ガイダンス内の臨床試験事例、2026年1月のFDA・EMA共同原則と日本の実務への示唆まで整理します。',
-    date: '2026-12-12', chars: 3623, level: '実務者向け', point: '一次情報リンクあり', sample: false
+    date: '2026-12-12', chars: 3622, level: '実務者向け', point: '一次情報リンクあり', sample: false
   },
   {
     cat: 'kaigai', slug: 'eu-biotech-act', keyword: '報告加盟国',
     title: '欧州が治験のスピードで巻き返す ― EUバイオテック法案と承認期間「106日→75日」',
     summary: '欧州委員会が2025年12月に提案したバイオテック法案は、治験承認期間の大幅短縮（106日→75日、実質的変更は96日→47日）と、報告加盟国を軸とした評価の統合を柱に、臨床試験規則の改正を含んでいます。内容と難航する審議の現状、日本への示唆を整理します。',
-    date: '2026-12-13', chars: 2004, level: '実務者向け', point: '対比図あり', sample: false
+    date: '2026-12-13', chars: 1949, level: '実務者向け', point: '対比図あり', sample: false
   },
   {
     cat: 'kaigai', slug: 'ich-m11-cesharp', keyword: 'CeSHarP',
     title: 'プロトコールが「国際標準フォーマット」になる ― ICH M11（CeSHarP）の現在地',
     summary: '治験実施計画書（プロトコール）の構造と内容を国際標準化するICH M11（CeSHarP）。ガイドライン・テンプレート・技術仕様の3点セットの内容、2025年11月のStep 4採択からFDA最終ガイダンス化・EU発効までの歩み、地域ごとの義務の温度差と実務への影響を整理します。',
-    date: '2026-12-13', chars: 2195, level: '実務者向け', point: '年表あり', sample: false
+    date: '2026-12-13', chars: 2135, level: '実務者向け', point: '年表あり', sample: false
   },
   {
     cat: 'kaigai',
