@@ -11,31 +11,31 @@ var ARTICLES = [
     cat: 'kaisetsu', slug: 'cra-investigator-relations', keyword: 'CRA',
     title: '現場の人間関係は、国でこんなに違う ― CRA、CRC、医師の距離感',
     summary: '国際共同治験のインベスティゲーターズミーティングで気づく、CRAと医師の距離感の国ごとの違い。日本（施設ぐるみ・CRCが要）、米国（ビジネスパートナー）、欧州（国ごとに多様）、中国・台湾・韓国（スピードと階層）の一般的傾向と、違いを生む4つの要因、実務への活かし方を整理した経験知の記事です。',
-    date: '2026-12-13', chars: 2609, level: '実務者向け', point: '経験知・国別比較', sample: false
+    date: '2026-12-13', chars: 2719, level: '実務者向け', point: '経験知・国別比較', sample: false
   },
   {
     cat: 'kaisetsu', slug: 'e6r3-gcp-part4', series: 'E6(R3)と日本のGCP省令改正', part: 4,
     title: 'E6(R3)とGCP省令改正【第4回】移行への備え ― チェックリスト',
     summary: '連載の最終回。施行予定（2027年4月1日）と経過措置3年を踏まえ、手順・審査体制・システムと電子化・契約と様式・教育の5領域で、条文の確定を待たずに進められる移行準備をチェックリスト形式で整理します。',
-    date: '2026-12-12', chars: 2141, level: '実務者向け', point: 'チェックリスト', sample: false
+    date: '2026-12-12', chars: 2239, level: '実務者向け', point: 'チェックリスト', sample: false
   },
   {
     cat: 'kaisetsu', slug: 'e6r3-gcp-part3', series: 'E6(R3)と日本のGCP省令改正', part: 3,
     title: 'E6(R3)とGCP省令改正【第3回】Single IRB（一括審査）の原則化',
     summary: '連載の第3回。多施設共同治験で、治験依頼者等が一つの治験審査委員会へ直接、一括した審査を依頼することが原則になる変更を、従来との対比図とともに解説。PMDAの運用イメージと、依頼者・医療機関・IRBへの影響も整理します。',
-    date: '2026-12-12', chars: 2142, level: '実務者向け', point: '対比図あり', sample: false
+    date: '2026-12-12', chars: 2251, level: '実務者向け', point: '対比図あり', sample: false
   },
   {
     cat: 'kaisetsu', slug: 'e6r3-gcp-part2', series: 'E6(R3)と日本のGCP省令改正', part: 2,
     title: 'E6(R3)とGCP省令改正【第2回】基本原則とデータガバナンス',
     summary: '連載の第2回。省令に新設される治験の基本原則（11項目）と、「被験者」から「治験参加者」への呼称変更、E6(R3)で独立した柱となったデータガバナンス（データのライフサイクル全体で信頼性を担保する考え方）を解説します。',
-    date: '2026-12-12', chars: 2135, level: '実務者向け', point: 'データの流れ図あり', sample: false
+    date: '2026-12-12', chars: 2234, level: '実務者向け', point: 'データの流れ図あり', sample: false
   },
   {
     cat: 'kaisetsu', slug: 'e6r3-gcp-part1', series: 'E6(R3)と日本のGCP省令改正', part: 1,
     title: 'E6(R3)とGCP省令改正【第1回】全体像 ― GCPは「原則」で考える時代へ',
     summary: '連載の第1回。ICH E6(R3)の採択（2025年1月）から日本のGCP省令改正案（施行は2027年4月1日の予定、経過措置3年）まで、改正の全体像と「原則ベース」「品質の作り込み」「データガバナンス」という考え方の転換を整理します。',
-    date: '2026-12-12', chars: 2756, level: '初級〜実務者', point: '連載・全体像', sample: false
+    date: '2026-12-12', chars: 2849, level: '初級〜実務者', point: '連載・全体像', sample: false
   },
   {
     cat: 'kaisetsu',
@@ -59,19 +59,19 @@ var ARTICLES = [
     cat: 'kaigai', slug: 'fda-ai-guidance',
     title: 'FDA初のAIガイダンスを読み解く ― 治験で問われる「使用文脈」と「信頼性」',
     summary: '2025年1月に公表されたFDA初のAIガイダンス（ドラフト）は、治験を含む医薬品ライフサイクル全体が対象です。使用文脈（COU）とモデルリスクに応じた7ステップの信頼性評価、ガイダンス内の臨床試験事例、2026年1月のFDA・EMA共同原則と日本の実務への示唆まで整理します。',
-    date: '2026-12-12', chars: 3550, level: '実務者向け', point: '一次情報リンクあり', sample: false
+    date: '2026-12-12', chars: 3646, level: '実務者向け', point: '一次情報リンクあり', sample: false
   },
   {
     cat: 'kaigai', slug: 'eu-biotech-act', keyword: '報告加盟国',
     title: '欧州が治験のスピードで巻き返す ― EUバイオテック法案と承認期間「106日→75日」',
     summary: '欧州委員会が2025年12月に提案したバイオテック法案は、治験承認期間の大幅短縮（106日→75日、実質的変更は96日→47日）と、報告加盟国を軸とした評価の統合を柱に、臨床試験規則の改正を含んでいます。内容と難航する審議の現状、日本への示唆を整理します。',
-    date: '2026-12-13', chars: 1820, level: '実務者向け', point: '対比図あり', sample: false
+    date: '2026-12-13', chars: 1922, level: '実務者向け', point: '対比図あり', sample: false
   },
   {
     cat: 'kaigai', slug: 'ich-m11-cesharp', keyword: 'CeSHarP',
     title: 'プロトコールが「国際標準フォーマット」になる ― ICH M11（CeSHarP）の現在地',
     summary: '治験実施計画書（プロトコール）の構造と内容を国際標準化するICH M11（CeSHarP）。ガイドライン・テンプレート・技術仕様の3点セットの内容、2025年11月のStep 4採択からFDA最終ガイダンス化・EU発効までの歩み、地域ごとの義務の温度差と実務への影響を整理します。',
-    date: '2026-12-13', chars: 2118, level: '実務者向け', point: '年表あり', sample: false
+    date: '2026-12-13', chars: 2199, level: '実務者向け', point: '年表あり', sample: false
   },
   {
     cat: 'kaigai',
